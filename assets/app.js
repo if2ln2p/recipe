@@ -556,8 +556,10 @@
       <a class="back-link" href="#/">← 목록으로</a>
       <header class="detail-header">
         ${thumbHtml(r, 'detail')}
-        <h2>${escapeHtml(r.name || r.filename)}</h2>
-        ${r.servings ? `<p class="detail-servings">${escapeHtml(String(r.servings))}인분</p>` : ''}
+        <div class="detail-title-row">
+          <h2>${escapeHtml(r.name || r.filename)}</h2>
+          ${r.servings ? `<span class="detail-servings">${escapeHtml(String(r.servings))}인분</span>` : ''}
+        </div>
         ${r.tags.length ? `<div class="card-tags">${r.tags.map((t) => `<a class="chip chip-static chip-link" href="${tagFilterHash(t)}">${escapeHtml(t)}</a>`).join('')}</div>` : ''}
         ${sourceHtml ? `<ul class="source-list">${sourceHtml}</ul>` : ''}
       </header>

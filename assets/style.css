@@ -334,8 +334,17 @@ body {
   font-size: 0.95rem;
 }
 
-.detail-header h2 {
+/* 제목과 인분 배지를 한 줄에 둔다. 제목이 길면 배지가 다음 줄로 내려간다. */
+.detail-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
   margin: 0 0 8px;
+}
+
+.detail-header h2 {
+  margin: 0;
   font-size: 1.5rem;
 }
 
@@ -343,7 +352,8 @@ body {
    태그(연한 칩)와 구분되도록 꽉 찬 배지로 둔다. */
 .detail-servings {
   display: inline-block;
-  margin: 2px 0 0;
+  flex-shrink: 0;
+  margin: 0;
   padding: 6px 16px;
   border-radius: var(--radius-btn);
   background: var(--accent);
